@@ -3168,3 +3168,181 @@ tbody tr:hover {
   .save-state { font-size: 10px; }
   .report-notes { padding: 18px; }
 }
+
+/* Appearance preferences apply to every route, including sign-in and shared reports. */
+:root {
+  color-scheme: light;
+  --text: #20352b;
+  --chart-fill: #edf5e9;
+  --theme-track: #f2f6f0;
+  --theme-selected: #fff;
+}
+
+.theme-settings {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+.theme-settings > span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.theme-options {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--theme-track);
+}
+.theme-options button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.theme-options button:hover {
+  color: var(--green);
+}
+.theme-options button[aria-pressed="true"] {
+  background: var(--theme-selected);
+  border-color: var(--border);
+  color: var(--green);
+  font-weight: 650;
+}
+.dropdown {
+  max-width: calc(100vw - 36px);
+}
+.dropdown > small {
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e0ece4;
+  background: #111b17;
+  --text: #e0ece4;
+  --green: #8cd3ac;
+  --dark: #b1e1c6;
+  --muted: #adbdaf;
+  --border: #34483c;
+  --surface: #1b2922;
+  --soft-shadow: 0 12px 32px #00000020;
+  --chart-fill: #263f30;
+  --theme-track: #142019;
+  --theme-selected: #2a4031;
+}
+[data-theme="dark"] body {
+  background: #111b17;
+}
+[data-theme="dark"] :is(.sidebar, .topbar, .dropdown, .summary-card:not(.rental), .panel, .modal, .search-input, .month-picker, .login-page, .shared-page > header, .editor-table tr) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+[data-theme="dark"] :is(h1, h2, .brand, .breadcrumb strong, .summary-card:not(.rental) strong, .collection-metrics strong, td strong, .rental-cell, .availability-value, .stat > strong, .daily-figures strong, .role-card h3, .empty h3, .login-form h2, .review-summary strong) {
+  color: var(--text);
+}
+[data-theme="dark"] :is(.brand-sub, .workspace-chip small, .sidebar-profile small, .nav-label, .nav-link, .breadcrumb, .timezone-label, .page-heading p, .summary-top, .summary-caption, .panel-heading p, .availability-description, .availability-bottom, .panel-footer, .collection-metrics > span, td, .driver-name, .remarks-cell, .fleet-card p, .fleet-card small, .field, .date-pill strong, .date-pill small, .stat > span, .stat > small, .daily-figures span, .report-date-link small, .editor-table .row-number, .money-input > span, .timezone-setting strong, .timezone-setting small, .login-form .field, .login-form > p, .login-security, .login-form-side > footer, .pagination, .app-footer, .shared-page > footer, .fleet-note p, .availability-value > span, .loading, .empty, .readonly-label, .password-input button, .row-link) {
+  color: var(--muted);
+}
+[data-theme="dark"] :is(.workspace-chip, .workspace-avatar, .fleet-note, .avatar, .mini-icon, .count, .unit-symbol, .role-label, .tabs button span, .timezone-setting, .audit-details, .login-lock) {
+  background: #273b2e;
+  border-color: var(--border);
+  color: #bed9c2;
+}
+[data-theme="dark"] :is(.nav-link:hover, .nav-link.active, .tabs button.active, .view-toggle button[aria-pressed="true"], .quick-status button.selected) {
+  background: #2b4935;
+  color: #b2e8c3;
+}
+[data-theme="dark"] :is(.btn:not(.primary):not(.danger), .quick-status button, .quick-rental button, input, select, textarea) {
+  background: #17251d;
+  border-color: var(--border);
+  color: var(--text);
+}
+[data-theme="dark"] :is(.btn:not(.primary):not(.danger):hover:not(:disabled), .quick-status button:hover:not(:disabled), .quick-rental button:hover:not(:disabled), .icon-btn:hover, tbody tr:hover) {
+  background: #293d30;
+}
+[data-theme="dark"] .btn.primary {
+  background: #246d4d;
+  border-color: #438760;
+  color: #fff;
+}
+[data-theme="dark"] .btn.primary:hover:not(:disabled) {
+  background: #2b7d59;
+}
+[data-theme="dark"] .btn.danger {
+  color: #fff;
+}
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #9caf9f;
+}
+[data-theme="dark"] :is(input, select, textarea):focus {
+  border-color: #8cd3ac;
+  box-shadow: 0 0 0 3px #8cd3ac20;
+}
+[data-theme="dark"] :is(th, .editor-toolbar, .editor-bottom, .review-summary) {
+  background: #213428;
+  border-color: var(--border);
+  color: #c0d2c4;
+}
+[data-theme="dark"] :is(td, .availability-bottom, .panel-footer, .money-input, .review-summary strong, .unit-symbol) {
+  border-color: var(--border);
+}
+[data-theme="dark"] :is(.report-banner, .info-banner, .new-share) {
+  background: #243e2c;
+  border-color: #3b5742;
+  color: #bedac3;
+}
+[data-theme="dark"] :is(.report-banner strong, .report-banner span:not(.banner-icon), .report-banner a, .new-share > strong, .new-share input, .save-state, .text-link, .back-link, .eyebrow, .date-pill, .report-date-link, details summary, .view-toggle button, .tabs button) {
+  color: #acd8b7;
+}
+[data-theme="dark"] .banner-icon {
+  background: #34553c;
+  color: #c2e9cc;
+}
+[data-theme="dark"] .progress-track {
+  background: #304638;
+}
+[data-theme="dark"] .fleet-card {
+  background: #1d2e24;
+}
+[data-theme="dark"] :is(.status-RUNNING, .status-active, .status-submitted) {
+  background: #2a4632;
+  color: #afe1ba;
+}
+[data-theme="dark"] :is(.status-HALF_DAY, .status-locked) {
+  background: #283d50;
+  color: #b3d6f4;
+}
+[data-theme="dark"] :is(.status-REPAIR, .error-panel) {
+  background: #4b2e29;
+  border-color: #71473d;
+  color: #ffc1ae;
+}
+[data-theme="dark"] :is(.status-STANDBY_FOR_REPAIR, .status-draft, .status-DRIVER_UNAVAILABLE) {
+  background: #463c25;
+  color: #ebd096;
+}
+[data-theme="dark"] :is(.status-NO_DRIVER, .status-inactive, .status-NO_OPERATION) {
+  background: #343f38;
+  color: #c3cfc6;
+}
+[data-theme="dark"] :is(.save-state.unsaved, .audit-details del) {
+  color: #ebc285;
+}
+[data-theme="dark"] .field-error {
+  color: #ffc1ae;
+}
+[data-theme="dark"] ::selection {
+  background: #3d7351;
+  color: #fff;
+}

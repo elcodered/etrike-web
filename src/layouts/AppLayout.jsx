@@ -16,23 +16,47 @@ import {
   ChevronDown,
   ArrowUpRight,
   Leaf,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { useResource } from "../hooks/useResource";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import { useTheme } from "../context/ThemeContext";
 import { errorText } from "../api/client";
 import { dateLabel, initials, manilaToday } from "../utils/format";
 export default function AppLayout() {
   const { user, isAdmin, canEdit, logout } = useAuth();
   const { data: workspaceSettings } = useResource("settings");
   const notify = useToast();
+  const { theme, setTheme } = useTheme();
   const [mobile, setMobile] = useState(false),
     [profile, setProfile] = useState(false),
-    [smallScreen, setSmallScreen] = useState(() =>
-      window.matchMedia("(max-width: 700px)").matches,
+    [smallScreen, setSmallScreen] = useState(
+      () => window.matchMedia("(max-width: 700px)").matches,
     );
   const mobileMenuRef = useRef(null);
   const mobileCloseRef = useRef(null);
+  const profileRef = useRef(null);
+  const profileTriggerRef = useRef(null);
+  useEffect(() => {
+    if (!profile) return;
+    const closeOutside = (event) => {
+      if (!profileRef.current?.contains(event.target)) setProfile(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setProfile(false);
+        profileTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [profile]);
   useEffect(() => {
     const media = window.matchMedia("(max-width: 700px)");
     const update = () => setSmallScreen(media.matches);
@@ -199,11 +223,13 @@ export default function AppLayout() {
           </div>
           <div className="topbar-right">
             <span className="timezone-label">Asia / Manila</span>
-            <div className="profile-menu">
+            <div className="profile-menu" ref={profileRef}>
               <button
+                ref={profileTriggerRef}
                 className="profile-trigger"
                 aria-label="Open profile menu"
                 aria-expanded={profile}
+                aria-controls="account-dropdown"
                 onClick={() => setProfile(!profile)}
               >
                 <span className="avatar small-avatar">
@@ -212,10 +238,33 @@ export default function AppLayout() {
                 <ChevronDown size={14} />
               </button>
               {profile && (
-                <div className="dropdown">
+                <div className="dropdown" id="account-dropdown">
                   <strong>{user.name}</strong>
                   <small>{user.email}</small>
                   <span className="role-label">{user.role}</span>
+                  <div className="theme-settings">
+                    <span id="theme-label">Appearance</span>
+                    <div
+                      className="theme-options"
+                      role="group"
+                      aria-labelledby="theme-label"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={theme === "light"}
+                        onClick={() => setTheme("light")}
+                      >
+                        <Sun size={16} aria-hidden="true" /> Light
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={theme === "dark"}
+                        onClick={() => setTheme("dark")}
+                      >
+                        <Moon size={16} aria-hidden="true" /> Dark
+                      </button>
+                    </div>
+                  </div>
                   <button onClick={signout}>
                     <LogOut size={16} /> Sign out
                   </button>

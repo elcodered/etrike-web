@@ -30,14 +30,14 @@ export default function RentalChart({ data = [] }) {
         >
           <CartesianGrid
             vertical={false}
-            stroke="#e9ede8"
+            stroke="var(--border)"
             strokeDasharray="3 4"
           />
           <XAxis
             dataKey="date"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#859087", fontSize: 11 }}
+            tick={{ fill: "var(--muted)", fontSize: 11 }}
             tickFormatter={(d) =>
               dateLabel(d, { month: "short", day: "numeric" })
             }
@@ -46,19 +46,25 @@ export default function RentalChart({ data = [] }) {
             axisLine={false}
             tickLine={false}
             width={48}
-            tick={{ fill: "#859087", fontSize: 11 }}
+            tick={{ fill: "var(--muted)", fontSize: 11 }}
             tickFormatter={(n) => (n >= 1000 ? `${n / 1000}k` : n)}
           />
           <Tooltip
             formatter={(n) => [money(n), "Rental"]}
             labelFormatter={(d) => dateLabel(d)}
-            contentStyle={{ borderRadius: 10, border: "1px solid #e4e9e2" }}
+            contentStyle={{
+              borderRadius: 10,
+              border: "1px solid var(--border)",
+              background: "var(--surface)",
+              color: "var(--text)",
+            }}
+            itemStyle={{ color: "var(--green)" }}
           />
           <Area
             type="monotone"
             dataKey="rental"
-            stroke="#287858"
-            fill="#edf5e9"
+            stroke="var(--green)"
+            fill="var(--chart-fill)"
             strokeWidth={2.5}
             isAnimationActive={false}
           />
